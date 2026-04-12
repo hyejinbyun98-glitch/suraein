@@ -27,7 +27,7 @@ const HOTSPOTS = [
 
 const BODY_AREAS = HOTSPOTS.map(({ id, label }) => ({ id, label }))
 
-const BODY_IMAGE = '/anatomy.avif'
+const BODY_IMAGE = '/anatomy.jpeg'
 
 export default function BodySelector({ form, updateForm, errors }) {
   const toggle = (id) => {
