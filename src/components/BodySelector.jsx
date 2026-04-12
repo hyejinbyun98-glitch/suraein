@@ -1,59 +1,42 @@
-const BODY_AREAS = [
-  { id: 'head', label: '머리' },
-  { id: 'neck', label: '목' },
-  { id: 'left-shoulder', label: '왼쪽 어깨' },
-  { id: 'right-shoulder', label: '오른쪽 어깨' },
-  { id: 'left-arm', label: '왼쪽 팔' },
-  { id: 'right-arm', label: '오른쪽 팔' },
-  { id: 'left-hand', label: '왼쪽 손' },
-  { id: 'right-hand', label: '오른쪽 손' },
-  { id: 'chest', label: '가슴' },
-  { id: 'abdomen', label: '복부' },
-  { id: 'upper-back', label: '등 위' },
-  { id: 'lower-back', label: '허리' },
-  { id: 'hip', label: '엉덩이' },
-  { id: 'left-thigh', label: '왼쪽 허벅지' },
-  { id: 'right-thigh', label: '오른쪽 허벅지' },
-  { id: 'left-knee', label: '왼쪽 무릎' },
-  { id: 'right-knee', label: '오른쪽 무릎' },
-  { id: 'left-leg', label: '왼쪽 종아리' },
-  { id: 'right-leg', label: '오른쪽 종아리' },
-  { id: 'left-foot', label: '왼쪽 발' },
-  { id: 'right-foot', label: '오른쪽 발' },
+// 이미지 위 핫스팟 위치 (단위: %, 이미지 컨테이너 기준)
+// left/top = 왼쪽 상단 기준, width/height = 크기
+// rx = border-radius (타원 형태 표현용, 0이면 직사각형)
+const HOTSPOTS = [
+  { id: 'head',            label: '머리',        top: 1,   left: 36, width: 28, height: 12, rx: '50%' },
+  { id: 'neck',            label: '목',          top: 12,  left: 42, width: 16, height: 5,  rx: '8px' },
+  { id: 'right-shoulder',  label: '오른쪽 어깨', top: 17,  left: 24, width: 18, height: 9,  rx: '50%' },
+  { id: 'left-shoulder',   label: '왼쪽 어깨',   top: 17,  left: 58, width: 18, height: 9,  rx: '50%' },
+  { id: 'chest',           label: '가슴',        top: 17,  left: 38, width: 24, height: 15, rx: '6px' },
+  { id: 'right-arm',       label: '오른쪽 팔',   top: 25,  left: 18, width: 12, height: 24, rx: '20px' },
+  { id: 'left-arm',        label: '왼쪽 팔',     top: 25,  left: 70, width: 12, height: 24, rx: '20px' },
+  { id: 'abdomen',         label: '복부',        top: 32,  left: 38, width: 24, height: 14, rx: '6px' },
+  { id: 'right-hand',      label: '오른쪽 손',   top: 48,  left: 17, width: 11, height: 8,  rx: '50%' },
+  { id: 'left-hand',       label: '왼쪽 손',     top: 48,  left: 72, width: 11, height: 8,  rx: '50%' },
+  { id: 'upper-back',      label: '등',          top: 46,  left: 34, width: 14, height: 10, rx: '6px' },
+  { id: 'lower-back',      label: '허리',        top: 46,  left: 52, width: 14, height: 10, rx: '6px' },
+  { id: 'hip',             label: '엉덩이',      top: 56,  left: 34, width: 32, height: 8,  rx: '6px' },
+  { id: 'right-thigh',     label: '오른쪽 허벅지', top: 63, left: 35, width: 13, height: 17, rx: '20px' },
+  { id: 'left-thigh',      label: '왼쪽 허벅지', top: 63,  left: 52, width: 13, height: 17, rx: '20px' },
+  { id: 'right-knee',      label: '오른쪽 무릎', top: 79,  left: 36, width: 12, height: 6,  rx: '50%' },
+  { id: 'left-knee',       label: '왼쪽 무릎',   top: 79,  left: 52, width: 12, height: 6,  rx: '50%' },
+  { id: 'right-leg',       label: '오른쪽 종아리', top: 84, left: 37, width: 11, height: 12, rx: '20px' },
+  { id: 'left-leg',        label: '왼쪽 종아리', top: 84,  left: 52, width: 11, height: 12, rx: '20px' },
+  { id: 'right-foot',      label: '오른쪽 발',   top: 95,  left: 34, width: 14, height: 5,  rx: '6px' },
+  { id: 'left-foot',       label: '왼쪽 발',     top: 95,  left: 52, width: 14, height: 5,  rx: '6px' },
 ]
 
-// SVG path data for each body area (front view, viewBox="0 0 200 480")
-const AREA_PATHS = {
-  head:            'M 82,10 Q 82,0 100,0 Q 118,0 118,10 L 120,50 Q 115,62 100,65 Q 85,62 80,50 Z',
-  neck:            'M 88,64 L 112,64 L 112,80 L 88,80 Z',
-  'left-shoulder': 'M 112,80 L 140,80 Q 155,82 160,100 L 145,105 Q 135,90 120,88 L 112,86 Z',
-  'right-shoulder':'M 88,80 L 60,80 Q 45,82 40,100 L 55,105 Q 65,90 80,88 L 88,86 Z',
-  'left-arm':      'M 145,105 L 162,105 L 166,175 L 148,175 Z',
-  'right-arm':     'M 55,105 L 38,105 L 34,175 L 52,175 Z',
-  'left-hand':     'M 148,175 L 166,175 L 168,200 L 146,200 Z',
-  'right-hand':    'M 52,175 L 34,175 L 32,200 L 54,200 Z',
-  chest:           'M 88,86 L 112,86 L 116,140 L 84,140 Z',
-  abdomen:         'M 84,140 L 116,140 L 114,190 L 86,190 Z',
-  'upper-back':    'M 86,190 L 114,190 L 112,220 L 88,220 Z',
-  'lower-back':    'M 88,220 L 112,220 L 110,255 L 90,255 Z',
-  hip:             'M 88,255 L 112,255 L 116,280 L 84,280 Z',
-  'left-thigh':    'M 100,280 L 116,280 L 118,355 L 102,355 Z',
-  'right-thigh':   'M 100,280 L 84,280 L 82,355 L 98,355 Z',
-  'left-knee':     'M 102,355 L 118,355 L 118,380 L 102,380 Z',
-  'right-knee':    'M 98,355 L 82,355 L 82,380 L 98,380 Z',
-  'left-leg':      'M 102,380 L 118,380 L 118,445 L 102,445 Z',
-  'right-leg':     'M 98,380 L 82,380 L 82,445 L 98,445 Z',
-  'left-foot':     'M 102,445 L 122,445 L 122,460 L 100,460 Z',
-  'right-foot':    'M 98,445 L 78,445 L 78,460 L 100,460 Z',
-}
+const BODY_AREAS = HOTSPOTS.map(({ id, label }) => ({ id, label }))
+
+const BODY_IMAGE = import.meta.env.BASE_URL + 'body-figure.avif'
 
 export default function BodySelector({ form, updateForm, errors }) {
   const toggle = (id) => {
     const current = form.painAreas
-    const next = current.includes(id)
-      ? current.filter((a) => a !== id)
-      : [...current, id]
-    updateForm({ painAreas: next })
+    updateForm({
+      painAreas: current.includes(id)
+        ? current.filter((a) => a !== id)
+        : [...current, id],
+    })
   }
 
   const removeArea = (id) => {
@@ -68,72 +51,63 @@ export default function BodySelector({ form, updateForm, errors }) {
           인체 그림에서 아픈 부위를 눌러 선택하세요. 여러 곳 선택 가능합니다.
         </p>
 
-        {errors.painAreas && <div className="field-error" style={{ marginBottom: 12 }}>{errors.painAreas}</div>}
+        {errors.painAreas && (
+          <div className="field-error" style={{ marginBottom: 12 }}>{errors.painAreas}</div>
+        )}
 
-        <div className="body-selector-wrap">
-          <div className="body-svg-container">
-            <svg viewBox="0 0 200 470" xmlns="http://www.w3.org/2000/svg">
-              {/* body outline glow */}
-              <ellipse cx="100" cy="235" rx="78" ry="220" fill="#f0faf5" stroke="#d1fae5" strokeWidth="2" />
+        {/* 이미지 + 오버레이 핫스팟 */}
+        <div className="body-img-wrap">
+          <img
+            src={BODY_IMAGE}
+            alt="인체 전면도"
+            className="body-img"
+            draggable={false}
+          />
 
-              {BODY_AREAS.map(({ id }) => (
-                <path
-                  key={id}
-                  d={AREA_PATHS[id]}
-                  className={`body-area ${form.painAreas.includes(id) ? 'selected' : ''}`}
-                  onClick={() => toggle(id)}
-                >
-                  <title>{BODY_AREAS.find((a) => a.id === id)?.label}</title>
-                </path>
-              ))}
+          {HOTSPOTS.map(({ id, label, top, left, width, height, rx }) => {
+            const selected = form.painAreas.includes(id)
+            return (
+              <button
+                key={id}
+                type="button"
+                title={label}
+                onClick={() => toggle(id)}
+                className={`body-hotspot ${selected ? 'body-hotspot-active' : ''}`}
+                style={{
+                  top: `${top}%`,
+                  left: `${left}%`,
+                  width: `${width}%`,
+                  height: `${height}%`,
+                  borderRadius: rx,
+                }}
+              >
+                {selected && (
+                  <span className="hotspot-label">{label}</span>
+                )}
+              </button>
+            )
+          })}
+        </div>
 
-              {/* Body outline labels */}
-              <text x="100" y="34" textAnchor="middle" fontSize="9" fill="#374151" pointerEvents="none">머리</text>
-              <text x="100" y="74" textAnchor="middle" fontSize="8" fill="#374151" pointerEvents="none">목</text>
-              <text x="143" y="96" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">어깨</text>
-              <text x="57" y="96" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">어깨</text>
-              <text x="156" y="145" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">팔</text>
-              <text x="44" y="145" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">팔</text>
-              <text x="157" y="190" textAnchor="middle" fontSize="7" fill="#374151" pointerEvents="none">손</text>
-              <text x="43" y="190" textAnchor="middle" fontSize="7" fill="#374151" pointerEvents="none">손</text>
-              <text x="100" y="118" textAnchor="middle" fontSize="8" fill="#374151" pointerEvents="none">가슴</text>
-              <text x="100" y="170" textAnchor="middle" fontSize="8" fill="#374151" pointerEvents="none">복부</text>
-              <text x="100" y="207" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">등 위</text>
-              <text x="100" y="240" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">허리</text>
-              <text x="100" y="270" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">엉덩이</text>
-              <text x="110" y="322" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">허벅지</text>
-              <text x="90" y="322" textAnchor="middle" fontSize="7.5" fill="#374151" pointerEvents="none">허벅지</text>
-              <text x="110" y="370" textAnchor="middle" fontSize="7" fill="#374151" pointerEvents="none">무릎</text>
-              <text x="90" y="370" textAnchor="middle" fontSize="7" fill="#374151" pointerEvents="none">무릎</text>
-              <text x="110" y="415" textAnchor="middle" fontSize="7" fill="#374151" pointerEvents="none">종아리</text>
-              <text x="90" y="415" textAnchor="middle" fontSize="7" fill="#374151" pointerEvents="none">종아리</text>
-              <text x="112" y="455" textAnchor="middle" fontSize="7" fill="#374151" pointerEvents="none">발</text>
-              <text x="88" y="455" textAnchor="middle" fontSize="7" fill="#374151" pointerEvents="none">발</text>
-            </svg>
-          </div>
-
-          <div className="selected-areas-wrap">
-            <div className="selected-areas-title">선택된 부위</div>
-            <div className="selected-tags">
-              {form.painAreas.length === 0 ? (
-                <span className="no-selection-hint">부위를 눌러 선택하세요</span>
-              ) : (
-                form.painAreas.map((id) => (
-                  <span key={id} className="selected-tag">
-                    {BODY_AREAS.find((a) => a.id === id)?.label}
-                    <span
-                      className="selected-tag-remove"
-                      onClick={() => removeArea(id)}
-                    >×</span>
-                  </span>
-                ))
-              )}
-            </div>
+        {/* 선택된 부위 태그 */}
+        <div className="selected-areas-wrap" style={{ marginTop: 16 }}>
+          <div className="selected-areas-title">선택된 부위</div>
+          <div className="selected-tags">
+            {form.painAreas.length === 0 ? (
+              <span className="no-selection-hint">부위를 눌러 선택하세요</span>
+            ) : (
+              form.painAreas.map((id) => (
+                <span key={id} className="selected-tag">
+                  {BODY_AREAS.find((a) => a.id === id)?.label}
+                  <span className="selected-tag-remove" onClick={() => removeArea(id)}>×</span>
+                </span>
+              ))
+            )}
           </div>
         </div>
       </div>
 
-      {/* Also allow manual selection via chips for accessibility */}
+      {/* 칩 버튼 보조 선택 */}
       <div className="section-card">
         <div className="section-title">📋 부위 목록에서 선택</div>
         <div className="chips-grid">

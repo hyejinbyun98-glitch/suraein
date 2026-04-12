@@ -351,37 +351,57 @@ textarea.field-input {
 /* ============================================================
    Body Selector
    ============================================================ */
-.body-selector-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.body-svg-container {
+/* ============================================================
+   Body Image Hotspot
+   ============================================================ */
+.body-img-wrap {
   position: relative;
   width: 100%;
-  max-width: 320px;
-  cursor: pointer;
-}
-.body-svg-container svg {
-  width: 100%;
-  height: auto;
+  max-width: 300px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.body-area {
-  fill: #e8f0fe;
-  stroke: #9ca3af;
-  stroke-width: 1.5;
+.body-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.body-hotspot {
+  position: absolute;
+  background: rgba(45, 122, 79, 0);
+  border: 2px solid transparent;
   cursor: pointer;
-  transition: fill 0.2s;
+  transition: background 0.18s, border-color 0.18s;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
 }
-.body-area:hover {
-  fill: #c7d8fc;
+.body-hotspot:hover {
+  background: rgba(45, 122, 79, 0.18);
+  border-color: rgba(45, 122, 79, 0.4);
 }
-.body-area.selected {
-  fill: #2d7a4f;
-  stroke: #1f5c3a;
+.body-hotspot-active {
+  background: rgba(45, 122, 79, 0.38) !important;
+  border-color: #2d7a4f !important;
+  border-width: 2.5px;
+}
+
+.hotspot-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  background: rgba(31, 92, 58, 0.85);
+  padding: 1px 5px;
+  border-radius: 4px;
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .selected-areas-wrap {
